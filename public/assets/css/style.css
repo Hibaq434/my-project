@@ -1,0 +1,653 @@
+/* Custom Eco Tracker Styles */
+
+/* CSS Custom Properties for Consistent Theming */
+:root {
+    /* Requested eco gradient palette */
+    --eco-1: #abf62d; /* light lime-green */
+    --eco-2: #4ecb4a; /* medium eco green */
+    --eco-3: #45af2a; /* darker eco green */
+    --eco-black: #000000;
+    --eco-white: #ffffff;
+
+    /* Map legacy tokens to new palette for broad coverage */
+    --primary: var(--eco-2);
+    --primary-dark: var(--eco-3);
+    --primary-light: #dffac0;
+    --secondary: var(--eco-1);
+    --eco-green: var(--eco-2);
+    --eco-dark: var(--eco-3);
+    --eco-light: var(--eco-1);
+    --eco-secondary: var(--eco-1);
+
+    --animation-duration: 0.15s;
+    --border-radius: 0.5rem;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Global Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceGentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulseEco {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Animation Classes */
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+.animate-slide-in-down {
+    animation: slideInDown 0.5s ease-out forwards;
+}
+
+.animate-bounce-gentle {
+    animation: bounceGentle 2s infinite;
+}
+
+.animate-pulse-eco {
+    animation: pulseEco 2s infinite;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* User Avatar Styles */
+.user-avatar {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.user-avatar img {
+    transition: opacity 0.3s ease;
+}
+
+.user-avatar-placeholder {
+    background: linear-gradient(135deg, var(--eco-1), var(--eco-2), var(--eco-3));
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Navigation Enhancements */
+.nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--eco-1);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.mobile-nav-link {
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(8px);
+}
+
+/* Animation Delays */
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+.animation-delay-600 { animation-delay: 0.6s; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--eco-green);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--eco-dark);
+}
+
+/* Custom Gradients */
+/* Updated gradient utilities with requested palette */
+.gradient-eco-primary {
+    background: linear-gradient(135deg, var(--eco-1) 0%, var(--eco-2) 50%, var(--eco-3) 100%);
+}
+
+.gradient-eco-secondary {
+    background: linear-gradient(135deg, var(--eco-3) 0%, var(--eco-2) 50%, var(--eco-1) 100%);
+}
+
+.gradient-eco-warm {
+    background: linear-gradient(135deg, var(--eco-1) 0%, var(--primary-light) 100%);
+}
+
+/* Green to black merge */
+.gradient-eco-to-black {
+    background: linear-gradient(160deg, var(--eco-1) 0%, var(--eco-2) 35%, var(--eco-3) 70%, var(--eco-black) 100%);
+    color: #ffffff;
+}
+
+/* Green merging into white highlight */
+.gradient-eco-to-white {
+    background: linear-gradient(20deg, var(--eco-white) 0%, rgba(255,255,255,0.95) 15%, var(--eco-1) 40%, var(--eco-2) 70%, var(--eco-3) 100%);
+}
+
+/* Body helper class */
+.app-eco-gradient {
+    background: linear-gradient(180deg, #f8f9fa 0%, #45af2a 50%, #000 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Loading States */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+.loading-dots::after {
+    content: '';
+    animation: dots 2s infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
+
+/* Custom Components */
+
+/* Progress Rings */
+.progress-ring {
+    position: relative;
+    display: inline-block;
+}
+
+.progress-ring svg {
+    transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+    transition: stroke-dashoffset 0.3s ease;
+    stroke-linecap: round;
+}
+
+/* Eco Cards */
+.eco-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--animation-duration) ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.eco-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.eco-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--eco-1), var(--eco-2), var(--eco-3));
+}
+
+/* Habit Progress Bars */
+.habit-progress {
+    position: relative;
+    background: #e5e7eb;
+    border-radius: 9999px;
+    overflow: hidden;
+    height: 8px;
+}
+
+.habit-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--eco-1), var(--eco-2), var(--eco-3));
+    border-radius: 9999px;
+    transition: width 0.6s ease;
+    position: relative;
+}
+
+.habit-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
+}
+
+/* Achievement Badges */
+.achievement-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.achievement-badge.bronze {
+    background: linear-gradient(135deg, #CD7F32, #E6A85C);
+    color: white;
+}
+
+.achievement-badge.silver {
+    background: linear-gradient(135deg, #C0C0C0, #E5E5E5);
+    color: #374151;
+}
+
+.achievement-badge.gold {
+    background: linear-gradient(135deg, #FFD700, #FFF59D);
+    color: #374151;
+}
+
+.achievement-badge.eco {
+    background: linear-gradient(135deg, var(--eco-1), var(--eco-2), var(--eco-3));
+    color: white;
+}
+
+/* Streak Counter */
+.streak-counter {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(135deg, var(--eco-1), var(--eco-2));
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(78, 203, 74, 0.3);
+}
+
+.streak-counter::before {
+    content: '🔥';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 1rem;
+}
+
+/* Challenge Progress */
+.challenge-progress {
+    position: relative;
+    background: #f3f4f6;
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.challenge-progress::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(90deg,
+        rgba(78, 203, 74, 0.15) 0%,
+        rgba(78, 203, 74, 0.08) var(--progress, 50%),
+        transparent var(--progress, 50%)
+    );
+    width: 100%;
+    z-index: 1;
+}
+
+.challenge-progress > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Floating Action Button */
+.fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: linear-gradient(135deg, var(--eco-1), var(--eco-2), var(--eco-3));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: all var(--animation-duration) ease;
+    z-index: 1000;
+}
+
+.fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Tooltip */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltip-text {
+    visibility: hidden;
+    width: max-content;
+    max-width: 200px;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 1000;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity var(--animation-duration) ease;
+    font-size: 0.875rem;
+    pointer-events: none;
+}
+
+.tooltip .tooltip-text::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Mobile Responsive Helpers */
+@media (max-width: 768px) {
+    .eco-card {
+        margin-bottom: 1rem;
+    }
+    
+    .fab {
+        bottom: 1rem;
+        right: 1rem;
+        width: 3rem;
+        height: 3rem;
+    }
+    
+    .challenge-progress {
+        padding: 0.75rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .fab,
+    .tooltip,
+    nav,
+    .no-print {
+        display: none !important;
+    }
+    
+    .eco-card {
+        box-shadow: none;
+        border: 1px solid #e5e7eb;
+        break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+}
+
+/* Dark Mode Support (Future Enhancement) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: #1f2937;
+        --bg-secondary: #374151;
+        --text-primary: #f9fafb;
+        --text-secondary: #d1d5db;
+    }
+    
+    /* Dark mode styles would go here */
+}
+
+/* Chart Styling */
+.chart-container {
+    position: relative;
+    height: 16rem; /* 64 = 16rem */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-loading {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+    z-index: 10;
+}
+
+.chart-no-data {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    text-align: center;
+    z-index: 10;
+}
+
+.chart-no-data p {
+    margin: 0.25rem 0;
+}
+
+/* Accessibility Enhancements */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus States for Better Accessibility */
+.focus\:ring-eco:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgba(78, 203, 74, var(--tw-ring-opacity));
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .eco-card {
+        border: 2px solid #000;
+    }
+    
+    .habit-progress {
+        border: 1px solid #000;
+    }
+    
+    .habit-progress-fill {
+        background: #000;
+    }
+}
+/* ====================================================================
+   GLOBAL ECO COLOR OVERRIDES - New Green Gradient Palette
+   Forces #abf62d, #4ecb4a, #45af2a throughout all pages
+   ==================================================================== */
+
+/* Background Color Overrides */
+.bg-green-50, .bg-green-100 { background-color: #dffac0 !important; }
+.bg-green-500, .bg-green-600 { background-color: #4ecb4a !important; }
+.bg-blue-100 { background-color: #dffac0 !important; }
+.bg-blue-500, .bg-blue-600 { background-color: #45af2a !important; }
+.bg-emerald-500, .bg-emerald-600 { background-color: #4ecb4a !important; }
+.bg-teal-500, .bg-teal-600 { background-color: #4ecb4a !important; }
+.bg-cyan-500, .bg-cyan-600 { background-color: #4ecb4a !important; }
+
+/* Text Color Overrides */
+.text-green-500, .text-green-600 { color: #4ecb4a !important; }
+.text-green-800 { color: #45af2a !important; }
+.text-blue-500, .text-blue-600 { color: #4ecb4a !important; }
+.text-emerald-500, .text-emerald-600 { color: #4ecb4a !important; }
+.text-teal-500, .text-teal-600 { color: #4ecb4a !important; }
+
+/* Border Color Overrides */
+.border-green-200 { border-color: #abf62d !important; }
+.border-green-500 { border-color: #4ecb4a !important; }
+.border-blue-500 { border-color: #4ecb4a !important; }
+
+/* Hover State Overrides */
+.hover\:bg-green-600:hover { background-color: #45af2a !important; }
+.hover\:bg-blue-600:hover { background-color: #45af2a !important; }
+.hover\:bg-emerald-600:hover { background-color: #45af2a !important; }
+
+/* Gradient Overrides */
+.from-green-500 { --tw-gradient-from: #abf62d !important; --tw-gradient-to: rgba(171, 246, 45, 0) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.to-green-600 { --tw-gradient-to: #45af2a !important; }
+.from-blue-500 { --tw-gradient-from: #4ecb4a !important; --tw-gradient-to: rgba(78, 203, 74, 0) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.to-blue-600 { --tw-gradient-to: #45af2a !important; }
+.from-emerald-500 { --tw-gradient-from: #4ecb4a !important; --tw-gradient-to: rgba(78, 203, 74, 0) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.to-emerald-600 { --tw-gradient-to: #45af2a !important; }
