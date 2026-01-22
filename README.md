@@ -229,10 +229,5 @@ For support, email support@ecotracker.com or create an issue in this repository.
 - [ ] Carbon footprint calculator
 - [ ] Rewards marketplace
 
-## 📸 Screenshots
-
-_Add screenshots of your application here_
-
----
 
 Made with 💚 for a sustainable future
